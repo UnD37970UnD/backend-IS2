@@ -1,6 +1,6 @@
-# notAInventoryManager - Software Requirements Specification (SRS) & Software Design Document (SDD)
+# notAaInventoryManager - Software Requirements Specification (SRS) & Software Design Document (SDD)
 
-**Project:** notAInventoryManager
+**Project:** notAaInventoryManager
 **Course:** Inginerie Software II
 **Date:** December 2025
 **Deadline:** 16.01.2026
@@ -26,7 +26,7 @@
 
 ### Project Overview
 
-**notAInventoryManager** is a personal inventory management system designed to help users organize and track their belongings. The system allows users to store information about items including their names, descriptions, quantities, prices, categories, suppliers, and storage locations.
+**notAnInventoryManager** is a personal inventory management system designed to help users organize and track their belongings. The system allows users to store information about items including their names, descriptions, quantities, prices, categories, suppliers, and storage locations.
 
 The application is built as a REST API service using .NET and SQLite database, containerized with Docker for easy deployment.
 
@@ -153,22 +153,7 @@ The system must:
 
 The application follows a layered architecture pattern:
 
-```mermaid
-graph TB
-    A[Controllers Layer<br/>API Endpoints, HTTP Request Handling]
-    B[Services Layer<br/>Business Logic, Validation]
-    C[Data Access Layer<br/>Entity Framework, DbContext]
-    D[SQLite Database<br/>Data Persistence]
-
-    A --> B
-    B --> C
-    C --> D
-
-    style A fill:#e1f5ff
-    style B fill:#fff4e1
-    style C fill:#ffe1f5
-    style D fill:#e1ffe1
-```
+![system_architecture.png](system_architecture.png)
 
 **Architecture Components:**
 
@@ -200,67 +185,7 @@ graph TB
 
 #### Entity Relationship Diagram
 
-```mermaid
-erDiagram
-    CATEGORY ||--o{ ITEM : "has"
-    ITEM ||--o{ ITEM_SUPPLIER : "has"
-    SUPPLIER ||--o{ ITEM_SUPPLIER : "supplies"
-    ITEM ||--o{ ITEM_LOCATION : "stored_in"
-    LOCATION ||--o{ ITEM_LOCATION : "contains"
-
-    CATEGORY {
-        int Id PK
-        string Name
-        string Description
-        datetime CreatedAt
-        datetime UpdatedAt
-    }
-
-    SUPPLIER {
-        int Id PK
-        string Name
-        string ContactInfo
-        string Email
-        string Phone
-        string Description
-        datetime CreatedAt
-        datetime UpdatedAt
-    }
-
-    LOCATION {
-        int Id PK
-        string Name
-        string Description
-        datetime CreatedAt
-        datetime UpdatedAt
-    }
-
-    ITEM {
-        int Id PK
-        string Name
-        string Description
-        decimal Price
-        string Sku
-        int MinStockLevel
-        int CategoryId FK
-        datetime CreatedAt
-        datetime UpdatedAt
-    }
-
-    ITEM_SUPPLIER {
-        int ItemId PK,FK
-        int SupplierId PK,FK
-        datetime CreatedAt
-    }
-
-    ITEM_LOCATION {
-        int ItemId PK,FK
-        int LocationId PK,FK
-        int Quantity
-        datetime CreatedAt
-        datetime UpdatedAt
-    }
-```
+![entity_relationship_diagram.png](entity_relationship_diagram.png)
 
 #### Table Descriptions
 
@@ -374,26 +299,7 @@ erDiagram
 
 ### Deployment Architecture
 
-```mermaid
-graph TB
-    subgraph Docker["Docker Container"]
-        subgraph Runtime[".NET 8 Runtime"]
-            API["notAInventoryManager<br/>(ASP.NET Core Web API)"]
-            DB["SQLite Database<br/>/app/data/inventory.db"]
-            API --> DB
-        end
-    end
-
-    Client["Client/Browser"] -->|Port 8080| API
-    Volume["Docker Volume<br/>inventory-data"] -.->|Persists| DB
-
-    style Docker fill:#e3f2fd
-    style Runtime fill:#fff9c4
-    style API fill:#c8e6c9
-    style DB fill:#ffccbc
-    style Volume fill:#f8bbd0
-    style Client fill:#e1bee7
-```
+![deployment_architecture.png](deployment_architecture.png)
 
 **Deployment Steps:**
 
@@ -483,4 +389,4 @@ flowchart TD
 
 ## Conclusion
 
-The notAInventoryManager system provides a complete solution for personal inventory management with full CRUD operations, relationship tracking, and easy deployment via Docker. The architecture follows best practices with layered design, dependency injection, and separation of concerns through DTOs and service interfaces.
+The notAnInventoryManager system provides a complete solution for personal inventory management with full CRUD operations, relationship tracking, and easy deployment via Docker. The architecture follows best practices with layered design, dependency injection, and separation of concerns through DTOs and service interfaces.
